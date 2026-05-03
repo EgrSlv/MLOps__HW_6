@@ -1,0 +1,31 @@
+asyncapi: 2.6.0
+info:
+  title: Face Mosaic Pipeline
+  version: 1.0.1
+  description: >
+    Асинхронный конвейер: cvtColor → detectMultiScale → apply_mosaic_effect.
+  contact:
+    name: Your Name
+  license:
+    name: MIT
+defaultContentType: application/json
+
+channels:
+  video/grayscale:
+    publish:
+      operationId: convertToGray
+      message:
+        messageId: GrayFrame
+        name: GrayFrame
+  video/faces:
+    publish:
+      operationId: detectFaces
+      message:
+        messageId: FaceDetections
+        name: FaceDetections
+  video/mosaiced:
+    publish:
+      operationId: applyMosaic
+      message:
+        messageId: MosaicFrame
+        name: MosaicFrame

@@ -1,0 +1,40 @@
+asyncapi: 2.6.0
+id: 'urn:face-mosaic-pipeline'
+info:
+  title: Face Mosaic Pipeline
+  version: 1.0.2
+  description: >
+    Асинхронный конвейер: cvtColor → detectMultiScale → apply_mosaic_effect.
+  contact:
+    name: Your Name
+    url: https://example.com
+    email: your.email@example.com
+  license:
+    name: MIT
+servers:
+  kafka:
+    url: kafka:9092
+    protocol: kafka
+    description: Apache Kafka
+defaultContentType: application/json
+tags:
+  - name: face-mosaic
+channels:
+  video/grayscale:
+    publish:
+      operationId: convertToGray
+      message:
+        messageId: GrayFrame
+        name: GrayFrame
+  video/faces:
+    publish:
+      operationId: detectFaces
+      message:
+        messageId: FaceDetections
+        name: FaceDetections
+  video/mosaiced:
+    publish:
+      operationId: applyMosaic
+      message:
+        messageId: MosaicFrame
+        name: MosaicFrame

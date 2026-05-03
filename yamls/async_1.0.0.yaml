@@ -1,0 +1,21 @@
+asyncapi: 2.6.0
+info:
+  title: Face Mosaic Pipeline
+  version: 1.0.0
+servers:
+  kafka:
+    url: kafka:9092
+    protocol: kafka
+channels:
+  video/grayscale:
+    publish:
+      message:
+        name: Gray
+  video/faces:
+    publish:
+      message:
+        name: Faces
+  video/mosaiced:
+    publish:
+      message:
+        name: Mosaic
